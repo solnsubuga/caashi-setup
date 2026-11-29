@@ -21363,8 +21363,18 @@ var require_semver2 = __commonJS({
 });
 
 // src/agent-versions.ts
-var DEFAULT_AGENT_VERSION = "0.1.2";
+var DEFAULT_AGENT_VERSION = "0.1.4";
 var AGENT_DIGESTS = {
+  "0.1.4": {
+    x64: {
+      archive: "fdbd786ea644576c6f888e901897ce1ba6b5e94184589a18cb5b0d648c6e196a",
+      binary: "8f3d7fcc69915fee05c5dd21f9536cfac378336eb2b80ef820c998f8189c0d20"
+    },
+    arm64: {
+      archive: "0f275026fdd5eadeb3c30a5b1c6280d5278dd3430d152cb87593808e9e8c5c2d",
+      binary: "5a46723c344ad7d1aa165924bb6c744abe70e12e5ae98f89703014b2df10f4b1"
+    }
+  },
   "0.1.2": {
     x64: {
       archive: "e8b3eeff2e4a23a98d55b148463ab12d05480e7abee23246bc1e7ef18208e34c",
