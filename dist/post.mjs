@@ -24181,6 +24181,22 @@ function suiteLine(st, shadow) {
   if (st.mismatched > 0) out += `; **${st.mismatched === 1 ? "1 audit mismatch" : `${st.mismatched} audit mismatches`}**`;
   return out;
 }
+var NEW_UNIT = "new unit";
+function missWhy(u) {
+  const why = u.first_diff_input || u.reason;
+  return !why || why === NEW_UNIT ? "no earlier verified run" : why;
+}
+function headline(units, t) {
+  const matched = t.units_hit + t.units_would_hit;
+  if (matched === 0 && t.mismatches === 0) {
+    if (t.misses === 0) return "no step in this job can be reused yet";
+    const misses = units.filter((u) => !["hit", "would_hit", "audited", "ineligible", "untraced"].includes(u.decision));
+    if (misses.every((u) => !u.first_diff_input && (!u.reason || u.reason === NEW_UNIT))) {
+      return "no verified results to compare with yet";
+    }
+  }
+  return `${percent(t)}% of this job was identical to verified work`;
+}
 function renderSummary(units, o) {
   const t = computeTotals(units);
   const shadow = o.mode !== "enforce";
@@ -24189,7 +24205,7 @@ function renderSummary(units, o) {
     lines.push("### Caashi", "", "The agent observed no steps in this job.");
     return lines.join("\n") + "\n";
   }
-  lines.push(`### Caashi: ${percent(t)}% of this job was identical to verified work`, "");
+  lines.push(`### Caashi: ${headline(units, t)}`, "");
   if (shadow) {
     lines.push(
       `**Shadow mode.** Every step ran. ${fmtDuration(t.ms_identical)} of ${fmtDuration(t.ms_total)} of step time matched results a trusted run had already verified, so it could have been reused.`
@@ -24227,7 +24243,7 @@ function renderSummary(units, o) {
     if ("files" in r) {
       const result = r.mismatched > 0 ? "audit mismatch" : shadow ? `${r.matched} of ${r.files} would reuse` : `ran ${r.files - r.reused} of ${r.files} ${r.runner === "go" ? "packages" : "files"}`;
       const m = r.firstMiss;
-      const why2 = m ? `${m.test_file}: ${m.first_diff_input || m.reason || "no earlier verified run"}` : "";
+      const why2 = m ? `${m.test_file}: ${missWhy(m)}` : "";
       lines.push(
         `| ${cell(suiteName(r))} | ${result} | ${fmtDuration(r.duration_ms)} | ${r.identical_ms > 0 ? fmtDuration(r.identical_ms) : "-"} | ${why2 ? "`" + cell(why2) + "`" : ""} |`
       );
@@ -24237,7 +24253,7 @@ function renderSummary(units, o) {
     const label = u.audit_mismatch ? "audit mismatch" : LABELS[u.decision]?.[shadow ? 0 : 1] ?? cell(u.decision);
     const ms = identicalMs(u);
     const identical = ms > 0 ? fmtDuration(ms) : "-";
-    const why = u.first_diff_input || reusedFrom(u) || u.reason;
+    const why = u.first_diff_input || reusedFrom(u) || (u.reason === NEW_UNIT ? missWhy(u) : u.reason);
     lines.push(
       `| ${cell(u.label || u.step || "(unnamed step)")} | ${label} | ${fmtDuration(u.duration_ms)} | ${identical} | ${why ? "`" + cell(why) + "`" : ""} |`
     );
