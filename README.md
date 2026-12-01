@@ -35,4 +35,4 @@ else it turns itself off with a warning and steps run as normal.
   refuses it unless its SHA-256 matches.
 
 This repository is published automatically from Caashi's source on every
-change; pull requests here are not merged. Commit `57494badc3e4dd4fc9aeb65aec2e2714fcb9bb28`.
+change; pull requests here are not merged. Commit `a710db514e8d58c73c8a8a3702486aad18a44e63`.
