@@ -24678,6 +24678,7 @@ async function setup(d) {
     mode === "shadow" ? "Caashi is on in shadow mode: every step runs, and Caashi reports what could have been reused." : "Caashi is on: run steps whose results are already verified are reused."
   );
 }
+var AGENT_LOG_MAX = 4 << 20;
 
 // src/main.ts
 await runMain({
