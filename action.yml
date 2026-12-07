@@ -31,6 +31,12 @@ inputs:
       logs or outputs contain one. Without it, results from this job are
       marked unchecked and are never reused by fork pull requests.
     default: ""
+  job-matrix:
+    description: >-
+      The job's matrix as JSON: set it to the toJSON(matrix) expression (see
+      the README). Matrix legs share a job name, so without it a step that
+      uses the job's service containers (a database) is never reused.
+    default: ""
   agent-version:
     description: Agent release to use. Defaults to the one this Action pins.
     default: ""

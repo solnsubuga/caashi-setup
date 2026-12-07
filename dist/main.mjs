@@ -24253,6 +24253,15 @@ function readInputs(get, defaultAgentVersion) {
     }
     secretValues = Object.values(parsedSecrets).filter((v) => typeof v === "string" && v !== "");
   }
+  let jobMatrix;
+  const rawMatrix = get("job-matrix").trim();
+  if (rawMatrix) {
+    try {
+      jobMatrix = JSON.stringify(JSON.parse(rawMatrix));
+    } catch {
+      jobMatrix = void 0;
+    }
+  }
   return {
     serverUrl,
     audience: str2("audience", "caashi"),
@@ -24263,7 +24272,8 @@ function readInputs(get, defaultAgentVersion) {
     agentPath: str2("agent-path"),
     uploadDeadlineSeconds: deadline,
     shim: shim === "true",
-    secretValues
+    secretValues,
+    jobMatrix
   };
 }
 function isLoopback(host) {
@@ -24651,7 +24661,8 @@ async function setup(d) {
       server_url: inputs.serverUrl,
       effective_mode: mode,
       skipping_enabled: mode === "enforce" && session.skippingEnabled,
-      upload_deadline_seconds: inputs.uploadDeadlineSeconds
+      upload_deadline_seconds: inputs.uploadDeadlineSeconds,
+      job_matrix: inputs.jobMatrix ?? null
     }),
     { mode: 384, flag: "wx" }
   );
