@@ -21363,7 +21363,7 @@ var require_semver2 = __commonJS({
 });
 
 // src/agent-versions.ts
-var DEFAULT_AGENT_VERSION = "0.1.14";
+var DEFAULT_AGENT_VERSION = "0.1.15";
 
 // node_modules/@actions/core/lib/command.js
 import * as os from "os";
